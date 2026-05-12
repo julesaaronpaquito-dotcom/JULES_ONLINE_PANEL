@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>External Priceless</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <nav class="sidebar">
+        <div class="logo">
+            <h1><i class="fas fa-shield-alt"></i>EXTERNAL</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="keygen">
+                    <span class="nav-icon">🔑</span> Key Generator
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="users">
+                    <span class="nav-icon">👥</span> Active Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="manage">
+                    <span class="nav-icon">🗑️</span> Manage Keys
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="admins">
+                    <span class="nav-icon">👨‍💼</span> Admins
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="settings">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="user-info">
+        <i class="fas fa-crown"></i> JULES
+    </div>
+
+    <main class="main-content">
+        <section id="dashboard" class="page-content">
+            <h2>Pricing Plans</h2>
+            <div class="dashboard-grid">
+                <div class="price-card">
+                    <div class="price-tier">1 DAY</div>
+                    <div class="price-amount">100 PHP</div>
+                </div>
+                <div class="price-card">
+                    <div class="price-tier">3 DAYS</div>
+                    <div class="price-amount">250 PHP</div>
+                </div>
+                <div class="price-card">
+                    <div class="price-tier">7 DAYS</div>
+                    <div class="price-amount">350 PHP</div>
+                </div>
+                <div class="price-card">
+                    <div class="price-tier">15 DAYS</div>
+                    <div class="price-amount">600 PHP</div>
+                </div>
+                <div class="price-card">
+                    <div class="price-tier">30 DAYS</div>
+                    <div class="price-amount">850 PHP</div>
+                </div>
+                <div class="price-card">
+                    <div class="price-tier">LIFETIME</div>
+                    <div class="price-amount">1500 PHP</div>
+                </div>
+            </div>
+            <div class="telegram-section">
+                <div class="telegram-card">
+                    <div class="telegram-icon">
+                        <i class="fab fa-telegram-plane"></i>
+                    </div>
+                    <h3>Ready to Purchase?</h3>
+                    <p>Are you interested? Please click the Telegram logo to avail your subscription instantly. Fast & Secure Payment!</p>
+                    <a href="https://t.me/BOBS_foryou" target="_blank" class="telegram-btn">
+                        <i class="fab fa-telegram-plane"></i> Contact Us Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="keygen" class="page-content hidden">
+            <div class="admin-check">
+                <h2><i class="fas fa-user-shield"></i> Admin Key Generator</h2>
+                <p class="admin-warning">🔒 Admin authentication required</p>
+                <div class="input-group">
+                    <label>Enter Admin PIN</label>
+                    <input type="password" id="adminPin" placeholder="••••••••" maxlength="6">
+                    <small class="pin-hint">Contact super admin for PIN</small>
+                </div>
+                <button class="generate-btn" onclick="verifyAdmin()">Verify Admin</button>
+                <div id="keygenForm" class="hidden">
+                    <div class="input-group">
+                        <label>Key Duration (Days)</label>
+                        <input type="number" id="keyDuration" placeholder="30" min="1" value="30">
+                    </div>
+                    <button class="generate-btn success" onclick="generateKey()">
+                        <i class="fas fa-key"></i> Generate Secure Key
+                    </button>
+                </div>
+                <div id="generatedKey" class="generated-key hidden"></div>
+            </div>
+        </section>
+
+        <section id="users" class="page-content hidden">
+            <h2><i class="fas fa-users"></i> Active Users</h2>
+            <div class="users-table">
+                <div class="table-header">
+                    <div>User</div>
+                    <div>Duration</div>
+                    <div>Expires</div>
+                    <div>Status</div>
+                </div>
+                <div id="usersList"></div>
+            </div>
+        </section>
+
+        <section id="manage" class="page-content hidden">
+            <div class="admin-check">
+                <h2><i class="fas fa-user-shield"></i> Manage Keys (Admin Only)</h2>
+                <p class="admin-warning">🔒 Admin PIN required to view & manage keys</p>
+                <div class="input-group">
+                    <label>Enter Admin PIN</label>
+                    <input type="password" id="managePin" placeholder="••••••••" maxlength="6">
+                </div>
+                <button class="generate-btn" onclick="verifyManageAccess()">Unlock Management</button>
+                <div id="manageContent" class="hidden">
+                    <div class="users-table">
+                        <div class="table-header full">
+                            <div>Key</div>
+                            <div>User</div>
+                            <div>Duration</div>
+                            <div>Expires</div>
+                            <div>Status</div>
+                            <div>Action</div>
+                        </div>
+                        <div id="manageList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admins" class="page-content hidden">
+            <h2><i class="fas fa-user-cog"></i> Admin Management</h2>
+            <div class="admins-grid">
+                <div class="admin-card active">
+                    <div class="admin-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="admin-info">
+                        <h4>SUPER ADMIN</h4>
+                        <p>ID: 6203678798</p>
+                        <span class="status-online">✓ Full Access</span>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="admin-info">
+                        <h4>No Other Admins</h4>
+                        <p>Only super admin can generate & manage keys</p>
+                        <span class="status-offline">🔒 Restricted</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="page-content hidden">
+            <h2><i class="fas fa-cogs"></i> Admin Settings</h2>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="setting-title">System</div>
+                    <div>Server Status: <span id="serverStatus" class="status-online">🟢 Online</span></div>
+                    <div>Total Keys Generated: <span id="totalKeys">0</span></div>
+                    <div>Active Users: <span id="activeUsers">0</span></div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-title">Security</div>
+                    <div>Admin PIN: <span class="status-active">Protected</span></div>
+                    <div>Telegram Bot: <span id="telegramStatus" class="status-online">Connected</span></div>
+                    <div>HWID Validation: <span id="hwidStatus">Enabled</span></div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-title">Telegram Bot</div>
+                    <div>Bot Token: <span class="status-active">✓ Configured</span></div>
+                    <div>Admin ID: <span id="adminId">6203678798</span></div>
+                    <div>Auto Notify: <span class="status-active">Enabled</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
